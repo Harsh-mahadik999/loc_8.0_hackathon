@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GarbhSakhi – Caring for Mothers, Supporting Life</title>
+  <meta name="description" content="GarbhSakhi is a women-centric maternity healthcare web application supporting pregnant women with AI guidance, reminders, document storage, and emergency support." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 300: '#fda4af', 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 800: '#9f1239', 900: '#881337' },
+            lavender: { 50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95' },
+          },
+          fontFamily: { inter: ['Inter', 'sans-serif'], playfair: ['Playfair Display', 'serif'] },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delay': 'float 6s ease-in-out 2s infinite',
+            'pulse-slow': 'pulse 4s ease-in-out infinite',
+            'slide-up': 'slideUp 0.8s ease forwards',
+            'fade-in': 'fadeIn 1s ease forwards',
+            'glow': 'glow 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-inter bg-[#0d0515] text-white overflow-x-hidden">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-lavender-500 flex items-center justify-center text-xl shadow-lg shadow-rose-500/30">🌸</div>
+        <span class="font-playfair text-xl font-bold bg-gradient-to-r from-rose-300 to-lavender-300 bg-clip-text text-transparent">GarbhSakhi</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link text-sm text-white/70 hover:text-rose-300 transition-colors duration-300">Home</a>
+        <a href="#features" class="nav-link text-sm text-white/70 hover:text-rose-300 transition-colors duration-300">Features</a>
+        <a href="#versions" class="nav-link text-sm text-white/70 hover:text-rose-300 transition-colors duration-300">Versions</a>
+        <a href="#cloud" class="nav-link text-sm text-white/70 hover:text-rose-300 transition-colors duration-300">Cloud</a>
+        <a href="#users" class="nav-link text-sm text-white/70 hover:text-rose-300 transition-colors duration-300">Users</a>
+        <a href="#contact" class="nav-link text-sm text-white/70 hover:text-rose-300 transition-colors duration-300">Contact</a>
+      </div>
+      <button id="get-started-btn" class="hidden md:block px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-lavender-600 text-white text-sm font-semibold hover:shadow-lg hover:shadow-rose-500/40 transition-all duration-300 hover:scale-105">
+        Get Started
+      </button>
+      <button id="menu-btn" class="md:hidden text-white/80 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10">
+      <div class="flex flex-col gap-4 pt-4 px-2">
+        <a href="#home" class="text-white/70 hover:text-rose-300 transition-colors">Home</a>
+        <a href="#features" class="text-white/70 hover:text-rose-300 transition-colors">Features</a>
+        <a href="#versions" class="text-white/70 hover:text-rose-300 transition-colors">Versions</a>
+        <a href="#cloud" class="text-white/70 hover:text-rose-300 transition-colors">Cloud</a>
+        <a href="#users" class="text-white/70 hover:text-rose-300 transition-colors">Users</a>
+        <a href="#contact" class="text-white/70 hover:text-rose-300 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <!-- Animated background orbs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <!-- Grid lines -->
+      <div class="absolute inset-0 bg-[linear-gradient(rgba(244,63,94,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(244,63,94,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-300 text-sm font-medium mb-8 animate-fade-in backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+        Trusted Maternity Companion
+      </div>
+
+      <h1 class="font-playfair text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 hero-title">
+        <span class="block text-white">Caring for</span>
+        <span class="block bg-gradient-to-r from-rose-400 via-pink-400 to-lavender-400 bg-clip-text text-transparent">Mothers</span>
+        <span class="block text-white/90 text-4xl md:text-5xl lg:text-6xl font-light mt-2">Supporting Life 🌸</span>
+      </h1>
+
+      <p class="text-white/60 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed hero-subtitle">
+        A holistic, cloud-based maternal care platform that integrates daily health routines, medical management, emergency assistance, and family involvement into one unified experience.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center hero-buttons">
+        <button id="explore-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 to-lavender-600 text-white font-semibold text-lg hover:shadow-2xl hover:shadow-rose-500/40 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
+          Explore GarbhSakhi ✨
+        </button>
+        <button id="learn-more-btn" class="px-8 py-4 rounded-full border border-white/20 text-white/80 font-semibold text-lg hover:border-rose-400/50 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-300 backdrop-blur-sm">
+          Learn More →
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-6 md:gap-12 max-w-2xl mx-auto mt-20 hero-stats">
+        <div class="text-center stat-card">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-rose-400 to-pink-400 bg-clip-text text-transparent counter" data-target="10000">0</div>
+          <div class="text-white/50 text-sm mt-1">Mothers Supported</div>
+        </div>
+        <div class="text-center stat-card">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-lavender-400 to-purple-400 bg-clip-text text-transparent counter" data-target="98">0</div>
+          <div class="text-white/50 text-sm mt-1">% Satisfaction</div>
+        </div>
+        <div class="text-center stat-card">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent counter" data-target="24">0</div>
+          <div class="text-white/50 text-sm mt-1">7 AI Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-white/30 text-xs">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-white/30 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section id="features" class="py-24 px-6 md:px-12 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-lavender-900/10 to-transparent pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-rose-400 text-sm font-semibold tracking-widest uppercase">What We Offer</span>
+        <h2 class="font-playfair text-4xl md:text-5xl font-bold text-white mt-3 mb-4">Everything You Need</h2>
+        <p class="text-white/50 max-w-xl mx-auto">Comprehensive maternity care features designed with love and precision for every stage of your journey.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature Cards -->
+        <div class="feature-card reveal group p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-rose-500/40 hover:bg-rose-500/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-500/10">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 border border-rose-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">🤖</div>
+          <h3 class="text-white font-semibold text-lg mb-2">AI Chatbot – Dr. Yantreshwar</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Humanized, empathetic AI assistant answering pregnancy care, nutrition, symptoms, and mental health queries with a doctor-like tone.</p>
+          <div class="mt-4 flex items-center gap-2 text-rose-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">Learn more <span>→</span></div>
+        </div>
+
+        <div class="feature-card reveal group p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-lavender-500/40 hover:bg-lavender-500/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-lavender-500/10">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-lavender-500/20 to-lavender-500/5 border border-lavender-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">⏰</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Smart Reminders</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Medicine, appointment, and medical test reminders with pre-alert notifications and calendar integration.</p>
+          <div class="mt-4 flex items-center gap-2 text-lavender-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">Learn more <span>→</span></div>
+        </div>
+
+        <div class="feature-card reveal group p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-pink-500/40 hover:bg-pink-500/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-pink-500/10">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-500/5 border border-pink-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">📁</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Medical Document Storage</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Securely upload and manage PDF, JPG, PNG, and PPT medical reports. View, download, and sort by date or type.</p>
+          <div class="mt-4 flex items-center gap-2 text-pink-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">Learn more <span>→</span></div>
+        </div>
+
+        <div class="feature-card reveal group p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-red-500/40 hover:bg-red-500/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-red-500/10">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-red-500/5 border border-red-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">🆘</div>
+          <h3 class="text-white font-semibold text-lg mb-2">SOS Emergency Feature</h3>
+          <p class="text-white/50 text-sm leading-relaxed">One-tap SOS with location detection, nearby hospital listing, distance info, and navigation support.</p>
+          <div class="mt-4 flex items-center gap-2 text-red-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">Learn more <span>→</span></div>
+        </div>
+
+        <div class="feature-card reveal group p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-emerald-500/10">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">👨‍👩‍👧</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Guardian Management</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Link 2–3 guardians with two-way accounts, shared notifications, and family collaboration features.</p>
+          <div class="mt-4 flex items-center gap-2 text-emerald-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">Learn more <span>→</span></div>
+        </div>
+
+        <div class="feature-card reveal group p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-amber-500/40 hover:bg-amber-500/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-amber-500/10">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-500/5 border border-amber-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">📊</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Daily Health Logging</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Track diet, medicines, and medical reports daily with progress metrics and health guidance panel.</p>
+          <div class="mt-4 flex items-center gap-2 text-amber-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">Learn more <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VERSIONS SECTION ===== -->
+  <section id="versions" class="py-24 px-6 md:px-12 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-lavender-600/5 blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-lavender-400 text-sm font-semibold tracking-widest uppercase">System Architecture</span>
+        <h2 class="font-playfair text-4xl md:text-5xl font-bold text-white mt-3 mb-4">Two Powerful Versions</h2>
+        <p class="text-white/50 max-w-xl mx-auto">Designed in two progressive phases for a strong foundation and scalable growth.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Initial Version -->
+        <div class="version-card reveal relative p-8 rounded-3xl border border-rose-500/20 bg-gradient-to-br from-rose-500/10 to-transparent backdrop-blur-sm overflow-hidden group hover:border-rose-500/40 transition-all duration-500">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-rose-500/10 rounded-full blur-2xl group-hover:bg-rose-500/20 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-full bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold">1</div>
+              <div>
+                <div class="text-rose-400 text-xs font-semibold tracking-widest uppercase">Phase One</div>
+                <h3 class="text-white text-xl font-bold">Initial Version</h3>
+              </div>
+            </div>
+            <p class="text-white/60 text-sm mb-6 leading-relaxed">Focuses on user onboarding, profile management, guardian linkage, document storage, and emergency support — establishing the core structure.</p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-rose-400 mt-0.5 flex-shrink-0">✦</span> User registration with pregnancy-related details</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-rose-400 mt-0.5 flex-shrink-0">✦</span> Guardian management (min 2, max 3 guardians)</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-rose-400 mt-0.5 flex-shrink-0">✦</span> User profile dashboard with quick-access shortcuts</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-rose-400 mt-0.5 flex-shrink-0">✦</span> Medical document upload (PDF, JPG, PNG, PPT)</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-rose-400 mt-0.5 flex-shrink-0">✦</span> Map-based emergency with nearby hospital locator</li>
+            </ul>
+            <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span> Core Foundation
+            </div>
+          </div>
+        </div>
+
+        <!-- Extended Version -->
+        <div class="version-card reveal relative p-8 rounded-3xl border border-lavender-500/20 bg-gradient-to-br from-lavender-500/10 to-transparent backdrop-blur-sm overflow-hidden group hover:border-lavender-500/40 transition-all duration-500">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-lavender-500/10 rounded-full blur-2xl group-hover:bg-lavender-500/20 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-full bg-lavender-500/20 border border-lavender-500/30 flex items-center justify-center text-lavender-400 font-bold">2</div>
+              <div>
+                <div class="text-lavender-400 text-xs font-semibold tracking-widest uppercase">Phase Two</div>
+                <h3 class="text-white text-xl font-bold">Extended Version</h3>
+              </div>
+            </div>
+            <p class="text-white/60 text-sm mb-6 leading-relaxed">Natural evolution of GarbhSakhi, enhancing daily engagement, health tracking, and family collaboration for long-term care.</p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-lavender-400 mt-0.5 flex-shrink-0">✦</span> Daily logging: Diet, Medicines, Medical reports</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-lavender-400 mt-0.5 flex-shrink-0">✦</span> Smart medicine reminders with pre-alert notifications</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-lavender-400 mt-0.5 flex-shrink-0">✦</span> Appointment scheduling with calendar integration</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-lavender-400 mt-0.5 flex-shrink-0">✦</span> Two-way linked guardian accounts with shared notifications</li>
+              <li class="flex items-start gap-3 text-white/70 text-sm"><span class="text-lavender-400 mt-0.5 flex-shrink-0">✦</span> Health guidance with progress tracking metrics</li>
+            </ul>
+            <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lavender-500/10 border border-lavender-500/20 text-lavender-300 text-xs font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-lavender-400 animate-pulse"></span> Advanced Growth
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLOUD SECTION ===== -->
+  <section id="cloud" class="py-24 px-6 md:px-12 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm p-10 md:p-16">
+        <div class="absolute inset-0 bg-gradient-to-br from-rose-500/5 via-transparent to-lavender-500/5 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-80 h-80 bg-lavender-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="text-lavender-400 text-sm font-semibold tracking-widest uppercase">Infrastructure</span>
+            <h2 class="font-playfair text-4xl md:text-5xl font-bold text-white mt-3 mb-6">Powered by the Cloud ☁️</h2>
+            <p class="text-white/60 leading-relaxed mb-8">Both versions require cloud infrastructure to ensure reliability, performance, and data safety for every mother on the platform.</p>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-rose-500/30 transition-all duration-300 group">
+                <span class="text-2xl group-hover:scale-110 transition-transform duration-300">🔒</span>
+                <div>
+                  <div class="text-white font-medium text-sm">Secure Medical Records</div>
+                  <div class="text-white/40 text-xs">End-to-end encrypted storage</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-lavender-500/30 transition-all duration-300 group">
+                <span class="text-2xl group-hover:scale-110 transition-transform duration-300">⚡</span>
+                <div>
+                  <div class="text-white font-medium text-sm">Real-time Synchronization</div>
+                  <div class="text-white/40 text-xs">Instant data across all devices</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-pink-500/30 transition-all duration-300 group">
+                <span class="text-2xl group-hover:scale-110 transition-transform duration-300">🔔</span>
+                <div>
+                  <div class="text-white font-medium text-sm">Notification Services</div>
+                  <div class="text-white/40 text-xs">Smart reminders & alerts</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/30 transition-all duration-300 group">
+                <span class="text-2xl group-hover:scale-110 transition-transform duration-300">📈</span>
+                <div>
+                  <div class="text-white font-medium text-sm">Scalable Infrastructure</div>
+                  <div class="text-white/40 text-xs">Grows with your user base</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud visual -->
+          <div class="flex justify-center">
+            <div class="relative w-72 h-72">
+              <div class="absolute inset-0 rounded-full bg-gradient-to-br from-lavender-500/20 to-rose-500/20 blur-2xl animate-pulse-slow"></div>
+              <div class="absolute inset-8 rounded-full border border-white/10 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border border-white/5 animate-spin" style="animation-duration:20s;"></div>
+                <div class="text-7xl cloud-icon">☁️</div>
+              </div>
+              <!-- Orbiting icons -->
+              <div class="orbit-icon" style="--angle:0deg; --radius:130px;">🔒</div>
+              <div class="orbit-icon" style="--angle:72deg; --radius:130px;">⚡</div>
+              <div class="orbit-icon" style="--angle:144deg; --radius:130px;">🔔</div>
+              <div class="orbit-icon" style="--angle:216deg; --radius:130px;">📊</div>
+              <div class="orbit-icon" style="--angle:288deg; --radius:130px;">👥</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USERS SECTION ===== -->
+  <section id="users" class="py-24 px-6 md:px-12 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-rose-400 text-sm font-semibold tracking-widest uppercase">Who It's For</span>
+        <h2 class="font-playfair text-4xl md:text-5xl font-bold text-white mt-3 mb-4">Built for Every Family</h2>
+        <p class="text-white/50 max-w-xl mx-auto">GarbhSakhi serves a growing community of mothers, guardians, and healthcare professionals.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal user-card text-center p-8 rounded-3xl border border-rose-500/20 bg-gradient-to-b from-rose-500/10 to-transparent hover:border-rose-500/40 hover:-translate-y-3 transition-all duration-500 group">
+          <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🤰</div>
+          <h3 class="text-white text-xl font-bold mb-2">Pregnant Women</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Primary users who benefit from AI guidance, reminders, document storage, and emergency support throughout their pregnancy journey.</p>
+          <div class="mt-4 inline-block px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs">Primary User</div>
+        </div>
+
+        <div class="reveal user-card text-center p-8 rounded-3xl border border-lavender-500/20 bg-gradient-to-b from-lavender-500/10 to-transparent hover:border-lavender-500/40 hover:-translate-y-3 transition-all duration-500 group" style="transition-delay: 0.1s;">
+          <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">👨‍👩‍👧</div>
+          <h3 class="text-white text-xl font-bold mb-2">Guardians & Family</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Husbands and family members linked via two-way guardian accounts, receiving shared notifications and staying involved in care.</p>
+          <div class="mt-4 inline-block px-3 py-1 rounded-full bg-lavender-500/10 border border-lavender-500/20 text-lavender-300 text-xs">Secondary User</div>
+        </div>
+
+        <div class="reveal user-card text-center p-8 rounded-3xl border border-emerald-500/20 bg-gradient-to-b from-emerald-500/10 to-transparent hover:border-emerald-500/40 hover:-translate-y-3 transition-all duration-500 group" style="transition-delay: 0.2s;">
+          <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">👩‍⚕️</div>
+          <h3 class="text-white text-xl font-bold mb-2">Healthcare Professionals</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Doctors and healthcare professionals who will gain access in future scope for patient management and real-time availability.</p>
+          <div class="mt-4 inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs">Future Scope</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHATBOT DEMO ===== -->
+  <section class="py-24 px-6 md:px-12 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-rose-400 text-sm font-semibold tracking-widest uppercase">AI Assistant</span>
+        <h2 class="font-playfair text-4xl md:text-5xl font-bold text-white mt-3 mb-4">Meet Dr. Yantreshwar 🤖</h2>
+        <p class="text-white/50 max-w-xl mx-auto">Your empathetic AI companion, available 24/7 for pregnancy guidance, nutrition advice, and health support.</p>
+      </div>
+
+      <div class="reveal chatbot-container rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
+        <!-- Chat header -->
+        <div class="flex items-center gap-3 p-4 border-b border-white/10 bg-white/5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-lavender-600 flex items-center justify-center text-lg">🤖</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Dr. Yantreshwar</div>
+            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-emerald-400 text-xs">Online</span></div>
+          </div>
+          <div class="ml-auto text-white/30 text-xs">AI-Powered • Not a substitute for medical advice</div>
+        </div>
+
+        <!-- Chat messages -->
+        <div id="chat-messages" class="p-6 space-y-4 h-72 overflow-y-auto custom-scrollbar">
+          <div class="flex gap-3 chat-msg">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-lavender-600 flex items-center justify-center text-sm flex-shrink-0">🤖</div>
+            <div class="bg-white/10 rounded-2xl rounded-tl-none px-4 py-3 max-w-xs">
+              <p class="text-white/90 text-sm">Namaste! 🌸 I'm Dr. Yantreshwar, your maternity care companion. How can I support you today?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat input -->
+        <div class="p-4 border-t border-white/10 flex gap-3">
+          <input id="chat-input" type="text" placeholder="Ask about pregnancy, nutrition, symptoms..." class="flex-1 bg-white/10 border border-white/10 rounded-full px-5 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-rose-500/50 transition-colors duration-300" />
+          <button id="chat-send" class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-500 to-lavender-600 flex items-center justify-center hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-300 hover:scale-110">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick questions -->
+      <div class="mt-4 flex flex-wrap gap-2 justify-center reveal">
+        <button class="quick-q px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs hover:border-rose-500/40 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-300">What foods should I eat? 🥗</button>
+        <button class="quick-q px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs hover:border-rose-500/40 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-300">Is it normal to feel tired? 😴</button>
+        <button class="quick-q px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs hover:border-rose-500/40 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-300">When should I see a doctor? 🏥</button>
+        <button class="quick-q px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs hover:border-rose-500/40 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-300">Tips for better sleep? 🌙</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / CTA SECTION ===== -->
+  <section id="contact" class="py-24 px-6 md:px-12 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-t from-rose-500/10 to-transparent rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="reveal">
+        <span class="text-rose-400 text-sm font-semibold tracking-widest uppercase">Get Started Today</span>
+        <h2 class="font-playfair text-4xl md:text-6xl font-bold text-white mt-3 mb-6">
+          Begin Your <span class="bg-gradient-to-r from-rose-400 to-lavender-400 bg-clip-text text-transparent">Journey</span>
+        </h2>
+        <p class="text-white/50 text-lg max-w-xl mx-auto mb-10">Join thousands of mothers who trust GarbhSakhi for a safer, healthier, and more supported pregnancy experience.</p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+          <button id="signup-btn" class="px-10 py-4 rounded-full bg-gradient-to-r from-rose-500 to-lavender-600 text-white font-semibold text-lg hover:shadow-2xl hover:shadow-rose-500/40 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
+            Start Free Today 🌸
+          </button>
+          <button id="demo-btn" class="px-10 py-4 rounded-full border border-white/20 text-white/80 font-semibold text-lg hover:border-rose-400/50 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-300">
+            Watch Demo →
+          </button>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="flex flex-wrap justify-center gap-6 text-white/30 text-sm">
+          <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> No credit card required</span>
+          <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> HIPAA compliant</span>
+          <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 24/7 AI support</span>
+          <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Secure & private</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="py-12 px-6 md:px-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-lavender-500 flex items-center justify-center text-sm">🌸</div>
+          <span class="font-playfair text-lg font-bold bg-gradient-to-r from-rose-300 to-lavender-300 bg-clip-text text-transparent">GarbhSakhi</span>
+        </div>
+        <p class="text-white/30 text-sm text-center">👩‍⚕️ <em>"GarbhSakhi – Caring for Mothers, Supporting Life."</em></p>
+        <p class="text-white/20 text-xs">© 2025 GarbhSakhi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div class="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm" id="modal-backdrop"></div>
+    <div class="modal-content relative bg-[#1a0a2e] border border-white/10 rounded-3xl p-8 max-w-md w-full z-10">
+      <button id="modal-close" class="absolute top-4 right-4 text-white/40 hover:text-white transition-colors">✕</button>
+      <div class="text-center mb-6">
+        <div class="text-4xl mb-3">🌸</div>
+        <h3 class="font-playfair text-2xl font-bold text-white">Join GarbhSakhi</h3>
+        <p class="text-white/50 text-sm mt-2">Start your journey to a healthier pregnancy</p>
+      </div>
+      <form id="signup-form" class="space-y-4">
+        <input type="text" id="form-name" placeholder="Full Name" class="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-rose-500/50 transition-colors" />
+        <input type="email" id="form-email" placeholder="Email Address" class="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-rose-500/50 transition-colors" />
+        <input type="tel" id="form-phone" placeholder="Phone Number" class="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-rose-500/50 transition-colors" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-lavender-600 text-white font-semibold hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-300 hover:scale-[1.02]">
+          Create Account 🌸
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
